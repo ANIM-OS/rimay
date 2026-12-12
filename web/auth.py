@@ -133,8 +133,10 @@ def create_session(body: SessionRequest, request: Request, response: Response):
     ip = client_ip(request)
     try:
         claims = verify_id_token(body.id_token)
-    except Exception:
-        log_event("session_rejected", level="WARNING", ip=ip, detail="token inválido")
+    except Exception as error:
+        # Solo el tipo y un mensaje corto del error: nunca el token.
+        reason = f"{type(error).__name__}: {str(error)[:200]}"
+        log_event("session_rejected", level="WARNING", ip=ip, detail=f"token inválido ({reason})")
         raise HTTPException(401, "No se pudo verificar el inicio de sesión. Inténtalo de nuevo.") from None
     if time.time() - claims.get("auth_time", 0) > RECENT_LOGIN_SECONDS:
         raise HTTPException(401, "El inicio de sesión es demasiado antiguo. Vuelve a entrar.")
