@@ -10,6 +10,9 @@ const placeholders = Object.entries(names).map(([language, name]) => {
     const history = document.querySelector("#history-" + language);
     return [history, "Aquí aparecerán tus frases en " + name + "."];
 });
+const savedList = document.querySelector("#saved-list");
+const savedEmpty = document.querySelector("#saved-empty");
+let conversationId = null;
 let turn = null;
 let busy = false;
 let playing = null;
@@ -33,6 +36,10 @@ function updateControls() {
 
 async function request(url, options) {
     const response = await fetch(url, { ...options, signal: AbortSignal.timeout(110000) });
+    if (response.status === 401) {
+        location.href = "/login";
+        throw new Error("Tu sesión terminó. Inicia sesión de nuevo.");
+    }
     if (!response.ok) {
         const body = await response.json().catch(() => ({}));
         throw new Error(typeof body.detail === "string" ? body.detail : "No se pudo completar la solicitud.");
@@ -48,7 +55,7 @@ function postMessage(url, language, text) {
     });
 }
 
-function append(language, text, translation = false) {
+function append(language, text, translation = false, meta = null) {
     const history = document.querySelector("#history-" + language);
     history.querySelector(".empty")?.remove();
     const article = document.createElement("article");
@@ -107,6 +114,7 @@ function append(language, text, translation = false) {
             }
         });
         head.append(button);
+        if (meta?.messageId) head.append(feedbackButtons(meta));
     }
     const body = document.createElement("p");
     body.textContent = text;
@@ -116,12 +124,62 @@ function append(language, text, translation = false) {
     return play;
 }
 
+function feedbackButtons(meta) {
+    // 👍 / 👎 sobre la traducción; pulsar de nuevo el mismo botón retira la valoración.
+    const group = document.createElement("span");
+    group.className = "feedback";
+    group.setAttribute("role", "group");
+    group.setAttribute("aria-label", "Valorar esta traducción");
+    let current = meta.feedback ?? null;
+    const buttons = {};
+    const paint = () => {
+        for (const [rating, button] of Object.entries(buttons)) button.setAttribute("aria-pressed", String(current === rating));
+    };
+    for (const [rating, symbol, label] of [["like", "👍", "Buena traducción"], ["dislike", "👎", "Mala traducción"]]) {
+        const button = document.createElement("button");
+        button.type = "button";
+        button.className = "rate";
+        button.textContent = symbol;
+        button.title = label;
+        button.setAttribute("aria-label", label);
+        button.addEventListener("click", async () => {
+            const next = current === rating ? null : rating;
+            for (const other of Object.values(buttons)) other.disabled = true;
+            try {
+                await request("/api/feedback", {
+                    method: "POST",
+                    headers: {"Content-Type": "application/json"},
+                    body: JSON.stringify({conversation_id: meta.conversationId, message_id: meta.messageId, rating: next}),
+                });
+                current = next;
+                paint();
+                announce(next ? "Gracias, registramos tu valoración." : "Valoración retirada.");
+            } catch (error) {
+                announce(error.message, true);
+            } finally {
+                for (const other of Object.values(buttons)) other.disabled = false;
+            }
+        });
+        buttons[rating] = button;
+        group.append(button);
+    }
+    paint();
+    return group;
+}
+
 async function translate(language, text) {
     append(language, text);
     announce("Traduciendo…");
-    const response = await postMessage("/api/translate", language, text);
+    const response = await request("/api/translate", {
+        method: "POST",
+        headers: {"Content-Type": "application/json"},
+        body: JSON.stringify({language, text, conversation_id: conversationId}),
+    });
     const result = await response.json();
-    const play = append(result.language, result.text, true);
+    if (result.conversation_id) conversationId = result.conversation_id;
+    const play = append(result.language, result.text, true,
+        result.message_id ? {conversationId, messageId: result.message_id} : null);
+    refreshSaved();
     announce("Traducción lista.");
     if (autoplay.checked) await play();
 }
@@ -245,7 +303,8 @@ document.addEventListener("keyup", event => {
 window.addEventListener("blur", () => {
     if (turn?.key && turn.recorder) stop();
 });
-clear.addEventListener("click", () => {
+function resetConversation() {
+    conversationId = null;
     playing?.pause();
     playing = null;
     for (const url of audioURLs) URL.revokeObjectURL(url);
@@ -256,8 +315,83 @@ clear.addEventListener("click", () => {
         empty.textContent = text;
         history.replaceChildren(empty);
     }
-    announce("Conversación limpia.");
+}
+
+clear.addEventListener("click", () => {
+    resetConversation();
+    announce("Nueva conversación lista.");
 });
+
+async function refreshSaved() {
+    try {
+        const items = await (await request("/api/conversations")).json();
+        savedEmpty.hidden = items.length > 0;
+        savedList.replaceChildren(...items.map(item => {
+            const row = document.createElement("li");
+            const open = document.createElement("button");
+            open.type = "button";
+            open.className = "saved-open";
+            const title = document.createElement("strong");
+            title.textContent = item.title;
+            const meta = document.createElement("small");
+            meta.textContent = new Date(item.updated_at).toLocaleString("es", {dateStyle: "medium", timeStyle: "short"});
+            open.append(title, meta);
+            open.addEventListener("click", () => openConversation(item.id));
+            const remove = document.createElement("button");
+            remove.type = "button";
+            remove.className = "link-button";
+            remove.textContent = "Borrar";
+            remove.setAttribute("aria-label", "Borrar la conversación " + item.title);
+            remove.addEventListener("click", () => deleteConversation(item.id));
+            row.append(open, remove);
+            return row;
+        }));
+    } catch (error) {
+        announce(error.message, true);
+    }
+}
+
+async function openConversation(id) {
+    if (turn || busy) return;
+    try {
+        const data = await (await request("/api/conversations/" + id)).json();
+        resetConversation();
+        conversationId = data.id;
+        for (const [history] of placeholders) history.querySelector(".empty")?.remove();
+        for (const message of data.messages) {
+            append(message.language, message.text, message.kind === "translation",
+                {conversationId: data.id, messageId: message.id, feedback: message.feedback});
+        }
+        announce("Conversación cargada. Puedes seguir hablando en ella.");
+        document.querySelector("#conversacion").scrollIntoView({behavior: "smooth"});
+    } catch (error) {
+        announce(error.message, true);
+    }
+}
+
+async function deleteConversation(id) {
+    if (!window.confirm("¿Borrar esta conversación guardada? No se puede deshacer.")) return;
+    try {
+        await request("/api/conversations/" + id, {method: "DELETE"});
+        if (conversationId === id) resetConversation();
+        await refreshSaved();
+        announce("Conversación borrada.");
+    } catch (error) {
+        announce(error.message, true);
+    }
+}
+
+document.querySelector("#logout").addEventListener("click", async () => {
+    await fetch("/api/auth/logout", {method: "POST"}).catch(() => {});
+    location.href = "/login";
+});
+request("/api/auth/me")
+    .then(response => response.json())
+    .then(data => {
+        document.querySelector("#user-name").textContent = data.user ? "Sesión: " + (data.user.email || data.user.name || "") : "";
+    })
+    .catch(() => {});
+refreshSaved();
 request("/api/config")
     .then(response => response.json())
     .then(config => {

@@ -16,7 +16,7 @@ HF_HUB_OFFLINE=1 .venv/bin/python -m uvicorn web.server:app --port 8080
 
 Abre http://localhost:8080. Consulta [la guía web](web/README.md) para conocer la configuración, la biblioteca y el despliegue.
 
-Los documentos de la biblioteca se almacenan localmente sin autenticación; cualquier persona con acceso al servidor puede consultarlos o eliminarlos. Gemini procesa el texto cuando se usa para traducción o preguntas.
+Hay que iniciar sesión (Firebase Authentication: correo o Google) para usar Rimay. Cada cuenta ve solo sus propias conversaciones y documentos, que se guardan en Firestore, y puede valorar cada traducción con 👍 o 👎. Gemini procesa el texto cuando se usa para traducción o preguntas. Consulta [la guía web](web/README.md#cuentas-historial-valoraciones-y-registros-firebase) para configurar Firebase.
 
 ## Licencia y modelos
 

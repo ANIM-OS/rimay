@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#faf9f5">
+  <title>Rimay | Iniciar sesión</title>
+  <link rel="stylesheet" href="/static/style.css?v=auth-2">
+  <script type="module" src="/static/login.js?v=firebase-1"></script>
+</head>
+<body>
+  <main class="workspace auth-page">
+    <header class="masthead">
+      <a class="brand-logo" href="/" aria-label="Rimay, inicio">Rimay</a>
+      <h1>Bienvenido</h1>
+      <p>Inicia sesión para guardar tus conversaciones y documentos.</p>
+    </header>
+
+    <section class="auth-card" aria-labelledby="auth-title">
+      <h2 id="auth-title" class="visually-hidden">Cuenta</h2>
+      <button type="button" class="google-button" id="google" disabled>
+        <span class="google-mark" aria-hidden="true">G</span> Continuar con Google
+      </button>
+      <p class="auth-divider"><span>o con tu correo</span></p>
+      <div class="auth-tabs" role="tablist">
+        <button type="button" role="tab" id="tab-login" aria-selected="true" aria-controls="auth-form">Entrar</button>
+        <button type="button" role="tab" id="tab-register" aria-selected="false" aria-controls="auth-form">Crear cuenta</button>
+      </div>
+      <form id="auth-form" novalidate>
+        <label>Correo
+          <input id="email" name="email" type="email" autocomplete="email" autocapitalize="none" spellcheck="false" required maxlength="254">
+        </label>
+        <label>Contraseña
+          <input id="password" name="password" type="password" autocomplete="current-password" required maxlength="128">
+        </label>
+        <small class="hint register-only" hidden>Mínimo 8 caracteres.</small>
+        <label id="invite-field" hidden>Código de invitación (solo la primera vez)
+          <input id="invite" name="invite" autocomplete="off" maxlength="100">
+        </label>
+        <p id="auth-status" class="status" role="status" aria-live="polite"></p>
+        <button type="submit" class="clear auth-submit" id="submit" disabled>Entrar</button>
+        <button type="button" class="link-button login-only" id="reset">¿Olvidaste tu contraseña?</button>
+      </form>
+    </section>
+  </main>
+</body>
+</html>
