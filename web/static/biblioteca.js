@@ -15,6 +15,10 @@ async function api(path, options = {}) {
         ...options,
         signal: AbortSignal.timeout(120000),
     });
+    if (response.status === 401) {
+        location.href = "/login";
+        throw new Error("Tu sesión terminó. Inicia sesión de nuevo.");
+    }
     if (!response.ok) {
         const body = await response.json().catch(() => ({}));
         throw new Error(typeof body.detail === "string" ? body.detail : "La solicitud no pudo completarse.");

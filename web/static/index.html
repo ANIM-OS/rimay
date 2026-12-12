@@ -5,11 +5,15 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#faf9f5">
   <title>Rimay | Quechua y español</title>
-  <link rel="stylesheet" href="/static/style.css?v=conversation-10">
-  <script src="/static/app.js?v=conversation-4" defer></script>
+  <link rel="stylesheet" href="/static/style.css?v=conversation-13">
+  <script src="/static/app.js?v=conversation-6" defer></script>
 </head>
 <body id="inicio">
   <main class="workspace">
+    <nav class="userbar" aria-label="Cuenta">
+      <span id="user-name" class="user-name"></span>
+      <button type="button" id="logout" class="link-button">Cerrar sesión</button>
+    </nav>
     <header class="masthead">
       <a class="brand-logo" href="/" aria-label="Rimay, inicio">Rimay</a>
       <h1>Quechua y español</h1>
@@ -19,7 +23,7 @@
     <section class="conversation" id="conversacion" aria-labelledby="conversation-title">
       <div class="conversation-head">
         <h2 id="conversation-title">Conversación</h2>
-        <button type="button" id="clear" class="clear">Limpiar conversación</button>
+        <button type="button" id="clear" class="clear">Nueva conversación</button>
       </div>
 
       <div class="channels">
@@ -53,6 +57,12 @@
         <p id="status" class="status" role="status">Puedes hablar con los botones o mantener Q o E en el teclado.</p>
         <label class="autoplay"><input type="checkbox" id="autoplay" checked> Leer traducciones automáticamente</label>
       </div>
+    </section>
+
+    <section class="saved" aria-labelledby="saved-title">
+      <h2 id="saved-title">Conversaciones guardadas</h2>
+      <p id="saved-empty" class="muted">Todavía no tienes conversaciones guardadas. Cada turno traducido se guarda aquí.</p>
+      <ul id="saved-list" class="saved-list"></ul>
     </section>
 
     <p id="engine" class="service"></p>
