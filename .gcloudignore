@@ -1,0 +1,13 @@
+*
+!.dockerignore
+!.gcloudignore
+!Dockerfile
+!models_core.py
+!requirements-web.txt
+!web/
+!web/server.py
+!web/auth.py
+!web/documents.py
+!web/fetch_models.py
+!web/static/
+!web/static/**

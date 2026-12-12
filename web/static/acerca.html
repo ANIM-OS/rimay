@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#faf9f5">
+  <title>Acerca de Rimay | Quechua y español</title>
+  <link rel="stylesheet" href="/static/style.css?v=conversation-9">
+</head>
+<body>
+  <main class="about">
+    <nav class="about-nav" aria-label="Navegación"><a class="about-logo" href="/" aria-label="Rimay, inicio">Rimay</a><a class="back-link" href="/">← Volver a la conversación</a></nav>
+    <header class="about-hero">
+      <p class="about-eyebrow">UNA CONVERSACIÓN A LA VEZ</p>
+      <h1>Las palabras nos acercan.</h1>
+      <p>Rimay explora cómo la tecnología de voz puede ayudar a conversar entre quechua y español, manteniendo visibles las palabras originales y su traducción.</p>
+      <a class="about-button" href="/">Probar Rimay <span aria-hidden="true">↗</span></a>
+    </header>
+    <section class="about-section intro" aria-labelledby="proyecto">
+      <div><p class="about-eyebrow">EL PROYECTO</p><h2 id="proyecto">Dos idiomas.<br>Un espacio para conversar.</h2></div>
+      <div><p>Rimay es un prototipo de interpretación por turnos. Una persona habla, la aplicación transcribe su intervención, genera una traducción y permite escucharla en el otro idioma.</p><p>La aplicación fue desarrollada de manera individual mediante la integración de modelos y herramientas creados por otras organizaciones y comunidades. Sus aportes hacen posible este proyecto.</p></div>
+    </section>
+    <section class="about-section" aria-labelledby="funcionamiento">
+      <p class="about-eyebrow">CÓMO FUNCIONA</p><h2 id="funcionamiento">De la voz a la conversación.</h2>
+      <div class="steps"><article><span>01</span><h3>Escuchar</h3><p>La persona graba un turno en quechua o español. Un modelo de reconocimiento lo convierte en texto.</p></article><article><span>02</span><h3>Traducir</h3><p>Gemini traduce la transcripción. Rimay también admite NLLB como alternativa local configurable.</p></article><article><span>03</span><h3>Compartir</h3><p>Ambos textos aparecen en pantalla y la traducción puede reproducirse con una voz sintética.</p></article></div>
+    </section>
+    <section class="about-section" aria-labelledby="tecnologia">
+      <p class="about-eyebrow">INTELIGENCIA ARTIFICIAL</p><h2 id="tecnologia">Gemini ayuda a conectar las palabras.</h2>
+      <div class="intro"><p>Rimay utiliza la API de Gemini para traducir los turnos entre quechua y español. La aplicación reúne reconocimiento de voz, traducción y reproducción de audio en una experiencia sencilla para conversar.</p><p>La transcripción se envía a Gemini para su traducción. La calidad depende de la frase y de la variante lingüística, por lo que es importante revisarla con hablantes.</p></div>
+      <div class="source-links"><a href="https://ai.google.dev/gemini-api/docs/models">Conoce los modelos Gemini ↗</a></div>
+    </section>
+    <section class="about-section" aria-labelledby="creditos">
+      <p class="about-eyebrow">CRÉDITOS</p><h2 id="creditos">El trabajo detrás de Rimay.</h2>
+      <p class="section-lead">Rimay fue desarrollado individualmente para esta hackatón. La innovación está en aplicar Gemini a una necesidad concreta: facilitar conversaciones por turnos entre quechua y español. Los demás componentes se acreditan aquí por transparencia técnica.</p>
+      <div class="credits-grid">
+        <article><p class="credit-type">RECONOCIMIENTO DE VOZ</p><h3>Quechua y español</h3><p>Para quechua se utiliza wav2vec 2.0 ajustado por QuechuaBase para Puno, basado en el trabajo de investigadores de Facebook AI. Para español se utiliza Whisper de OpenAI mediante faster-whisper de SYSTRAN y CTranslate2.</p><div class="source-links"><a href="https://huggingface.co/QuechuaBase/wav2vec2-base-qxp-finetuned">QuechuaBase ↗</a><a href="https://github.com/openai/whisper">Whisper ↗</a><a href="https://github.com/SYSTRAN/faster-whisper">faster-whisper ↗</a></div></article>
+        <article><p class="credit-type">TRADUCCIÓN Y VOZ</p><h3>Gemini y modelos locales</h3><p>La traducción usa Gemini de Google DeepMind por defecto. La voz usa MMS de Meta AI en español y quechua ayacuchano. NLLB-200 de Meta AI está disponible como traductor local configurable.</p><div class="source-links"><a href="https://ai.google.dev/gemini-api/docs/models">Gemini ↗</a><a href="https://huggingface.co/facebook/mms-tts-quy">MMS quechua ↗</a><a href="https://huggingface.co/facebook/mms-tts-spa">MMS español ↗</a><a href="https://huggingface.co/facebook/nllb-200-distilled-600M">NLLB ↗</a></div></article>
+      </div>
+      <p class="section-lead">La aplicación también utiliza FastAPI, PyTorch, Transformers y FFmpeg. El paisaje de la interfaz fue generado con inteligencia artificial para Rimay.</p>
+    </section>
+    <section class="about-section future" aria-labelledby="futuro"><p class="about-eyebrow">EL SIGUIENTE PASO</p><h2 id="futuro">Una tecnología que crezca con sus hablantes.</h2><p>La idea para una siguiente etapa es permitir que hablantes corrijan transcripciones y traducciones y, si así lo desean, contribuyan a un corpus para investigación. Esta funcionalidad está en planificación.</p></section>
+    <section class="about-section notes" aria-labelledby="limites"><h2 id="limites">Sobre este prototipo</h2><p>El reconocimiento de quechua seleccionado corresponde a Puno, mientras que NLLB y la voz quechua utilizan la variante ayacuchana. La calidad y compatibilidad entre variantes requieren evaluación con hablantes. Las transcripciones y traducciones pueden contener errores.</p><p>Con Gemini, la transcripción se envía a Google para traducirse. El reconocimiento de voz y la síntesis se ejecutan localmente en el equipo que aloja Rimay. NLLB y las voces MMS declaran licencia CC BY-NC 4.0. Consulta las fichas antes de otros usos.</p></section>
+    <footer class="about-footer"><span>Rimay · Quechua y español</span><a href="/">Ir a la conversación ↑</a></footer>
+  </main>
+</body>
+</html>

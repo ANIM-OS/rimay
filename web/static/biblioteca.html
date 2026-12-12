@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#faf9f5">
+  <title>Documentos | Rimay</title>
+  <link rel="stylesheet" href="/static/style.css?v=library-1">
+  <script type="module" src="/static/biblioteca.js?v=library-2"></script>
+</head>
+<body>
+  <main class="library-shell">
+    <nav class="library-nav"><a class="about-logo" href="/">Rimay</a><a class="back-link" href="/">Volver a Conversación</a></nav>
+    <header class="library-hero">
+      <p class="about-eyebrow">RIMAY · DOCUMENTOS</p>
+      <h1>Lee, traduce y pregunta.</h1>
+      <p>Sube un PDF o DOCX, revísalo en quechua chanka y conversa con el contenido citando sus páginas.</p>
+    </header>
+
+    <section id="library" class="library-content">
+      <section class="library-card upload-card" aria-labelledby="upload-heading">
+        <div><p class="about-eyebrow">NUEVO DOCUMENTO</p><h2 id="upload-heading">Tu documento, en quechua</h2><p>Documento en español, PDF con texto seleccionable o DOCX · máximo 12 MB; PDF de hasta 20 páginas.</p></div>
+        <form id="upload-form">
+          <label class="file-picker" for="document-file"><span>Elegir archivo</span><input id="document-file" type="file" accept=".pdf,.docx,application/pdf,application/vnd.openxmlformats-officedocument.wordprocessingml.document" required><span id="file-name">Ningún archivo seleccionado</span></label>
+          <label class="consent"><input id="consent" type="checkbox" required><span>Autorizo procesar el documento con Gemini para traducirlo y responder preguntas. El texto y su traducción se guardan en este servidor y puedo borrarlos desde la biblioteca.</span></label>
+          <button class="primary-action" type="submit">Subir y traducir</button>
+        </form>
+      </section>
+      <div class="library-grid">
+        <section class="library-card document-list-card"><div class="card-title-row"><div><p class="about-eyebrow">BIBLIOTECA</p><h2>Tus documentos</h2></div><button id="refresh" class="text-action" type="button">Actualizar</button></div><div id="document-list" class="document-list"><p class="muted">Cargando biblioteca…</p></div></section>
+        <section id="document-view" class="library-card document-view" aria-live="polite"><div class="document-placeholder"><span>R</span><h2>Elige un documento</h2><p>Verás aquí el original y su traducción cuando termine el procesamiento.</p></div></section>
+      </div>
+      <p id="library-status" class="library-status" role="status"></p>
+      <p class="privacy-note">Los textos y traducciones se guardan en este servidor y son accesibles para quien pueda usar la biblioteca. Rimay envía su contenido a Gemini para traducirlo y responder preguntas. No se incorporan a un corpus comunitario.</p>
+    </section>
+  </main>
+</body>
+</html>

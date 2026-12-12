@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#faf9f5">
+  <title>Rimay | Quechua y español</title>
+  <link rel="stylesheet" href="/static/style.css?v=conversation-10">
+  <script src="/static/app.js?v=conversation-4" defer></script>
+</head>
+<body id="inicio">
+  <main class="workspace">
+    <header class="masthead">
+      <a class="brand-logo" href="/" aria-label="Rimay, inicio">Rimay</a>
+      <h1>Quechua y español</h1>
+      <p>Habla por turnos y escucha la traducción en el otro idioma.</p>
+    </header>
+
+    <section class="conversation" id="conversacion" aria-labelledby="conversation-title">
+      <div class="conversation-head">
+        <h2 id="conversation-title">Conversación</h2>
+        <button type="button" id="clear" class="clear">Limpiar conversación</button>
+      </div>
+
+      <div class="channels">
+        <section class="channel quechua" aria-labelledby="heading-qu">
+          <header class="channel-head">
+            <h3 id="heading-qu">Quechua</h3>
+            <kbd aria-label="Tecla Q">Q</kbd>
+          </header>
+          <div class="history" id="history-qu" role="log" aria-label="Conversación en quechua" tabindex="0">
+            <p class="empty">Aquí aparecerán tus frases en quechua.</p>
+          </div>
+          <footer class="channel-foot">
+            <button type="button" class="record" data-language="qu" aria-pressed="false"><span class="record-icon" aria-hidden="true"></span><span class="record-label">Hablar en quechua</span></button>
+          </footer>
+        </section>
+        <section class="channel spanish" aria-labelledby="heading-es">
+          <header class="channel-head">
+            <h3 id="heading-es">Español</h3>
+            <kbd aria-label="Tecla E">E</kbd>
+          </header>
+          <div class="history" id="history-es" role="log" aria-label="Conversación en español" tabindex="0">
+            <p class="empty">Aquí aparecerán tus frases en español.</p>
+          </div>
+          <footer class="channel-foot">
+            <button type="button" class="record" data-language="es" aria-pressed="false"><span class="record-icon" aria-hidden="true"></span><span class="record-label">Hablar en español</span></button>
+          </footer>
+        </section>
+      </div>
+
+      <div class="conversation-controls">
+        <p id="status" class="status" role="status">Puedes hablar con los botones o mantener Q o E en el teclado.</p>
+        <label class="autoplay"><input type="checkbox" id="autoplay" checked> Leer traducciones automáticamente</label>
+      </div>
+    </section>
+
+    <p id="engine" class="service"></p>
+    <p class="about-entry"><a href="/biblioteca">Traduce documentos y pregúntales <span aria-hidden="true">↗</span></a> · <a href="/static/acerca.html">Conoce el proyecto y sus créditos <span aria-hidden="true">↗</span></a></p>
+  </main>
+</body>
+</html>
