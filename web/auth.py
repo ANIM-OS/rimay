@@ -23,6 +23,8 @@ COOKIE = "rimay_session"
 SESSION_DAYS = 5
 RECENT_LOGIN_SECONDS = 5 * 60
 CACHE_SECONDS = 5 * 60
+# Margen ante relojes desfasados unos segundos entre Google y el servidor (máximo permitido: 60).
+CLOCK_SKEW_SECONDS = 10
 LOGGER = logging.getLogger(__name__)
 _cache = {}
 
@@ -34,7 +36,9 @@ class SessionRequest(BaseModel):
 
 # Envoltorios finos sobre Firebase Admin: las pruebas los sustituyen.
 def verify_id_token(id_token):
-    return fb_auth.verify_id_token(id_token, app=firebase_app(), check_revoked=True)
+    return fb_auth.verify_id_token(
+        id_token, app=firebase_app(), check_revoked=True, clock_skew_seconds=CLOCK_SKEW_SECONDS
+    )
 
 
 def create_session_cookie(id_token, expires_in):
@@ -42,7 +46,9 @@ def create_session_cookie(id_token, expires_in):
 
 
 def verify_session_cookie(cookie):
-    return fb_auth.verify_session_cookie(cookie, check_revoked=True, app=firebase_app())
+    return fb_auth.verify_session_cookie(
+        cookie, check_revoked=True, app=firebase_app(), clock_skew_seconds=CLOCK_SKEW_SECONDS
+    )
 
 
 def revoke_refresh_tokens(uid):
